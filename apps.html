@@ -78,6 +78,7 @@
 
     body {
       margin: 0;
+      padding-top: 4rem;
       min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -126,9 +127,12 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: stretch;
+      align-content: flex-start;
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -148,6 +152,7 @@
     }
 
     .card:hover {
+      z-index: 8;
       transform: translateY(-2px);
       border-color: rgba(76,201,240,0.5);
       box-shadow: 0 8px 30px rgba(0,0,0,0.25);
@@ -163,6 +168,39 @@
       color: var(--muted);
       font-size: 14px;
       line-height: 1.35;
+    }
+
+    .demo-preview {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 12px);
+      transform: translateX(-50%) translateY(8px);
+      width: min(340px, 78vw);
+      padding: 0;
+      margin: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .15s ease, transform .15s ease, visibility .15s ease;
+    }
+
+    .card:hover .demo-preview,
+    .card:focus-visible .demo-preview {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .demo-preview img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: #0a0c10;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.45);
     }
 
     .footer-links {
@@ -195,11 +233,13 @@
     <p>Latest web apps</p>
   </header>
   <main class="grid">
-    <a class="card" href="https://getgarmin.tiroltrailhead.com/">
+    <a class="card" href="https://getgarmin.tiroltrailhead.com/" data-demo="https://getgarmin.tiroltrailhead.com/demo_gif/desktop.gif">
+      <span class="demo-preview" aria-hidden="true"><img alt=""></span>
       <h3>get garmin</h3>
       <p>Search public Garmin Connect profiles and download activities as GPX</p>
     </a>
-    <a class="card" href="https://tiroltrailhead.com/speedcheck/">
+    <a class="card" href="https://tiroltrailhead.com/speedcheck/" data-demo="https://tiroltrailhead.com/speedcheck/demo_gif/desktop.gif">
+      <span class="demo-preview" aria-hidden="true"><img alt=""></span>
       <h3>speedcheck</h3>
       <p>Find slow or fast sections on a GPX rides / Compare multiple rider's fastest and slowest sections</p>
     </a>
@@ -207,15 +247,18 @@
       <h3>OSM Trail Search</h3>
       <p>3D OpenStreetMap trail search</p>
     </a-->
-    <a class="card" href="https://tiroltrailhead.com/noexif_geotagging">
+    <a class="card" href="https://tiroltrailhead.com/noexif_geotagging" data-demo="https://tiroltrailhead.com/noexif_geotagging/demo_gif/desktop.gif">
+      <span class="demo-preview" aria-hidden="true"><img alt=""></span>
       <h3>NoEXIF Geotagging</h3>
       <p>Set location for media files without exif data</p>
     </a>
-    <a class="card" href="https://tiroltrailhead.com/jump_volume_calculator">
+    <a class="card" href="https://tiroltrailhead.com/jump_volume_calculator" data-demo="https://tiroltrailhead.com/jump_volume_calculator/demo_gif/desktop.gif">
+      <span class="demo-preview" aria-hidden="true"><img alt=""></span>
       <h3>Jump Volume Calculator</h3>
       <p>Calculate volumes for trail building</p>
     </a>
-    <a class="card" href="https://tiroltrailhead.com/glb-extractor/tools/extract_glb_models.html">
+    <a class="card" href="https://tiroltrailhead.com/glb-extractor/tools/extract_glb_models.html" data-demo="https://tiroltrailhead.com/glb-extractor/demo_gif/desktop.gif">
+      <span class="demo-preview" aria-hidden="true"><img alt=""></span>
       <h3>GLB Model Extractor</h3>
       <p>Extract individual models from GLB collection files</p>
     </a>
@@ -223,6 +266,17 @@
   <footer class="footer-links">
     <a href="https://tiroltrailhead.com">©TirolTrailhead</a> | <a href="/terms_of_use.html">Terms</a> | <a href="/privacy_policy.html">Privacy</a>
   </footer>
+  <script>
+    document.querySelectorAll(".card[data-demo]").forEach((card) => {
+      const img = card.querySelector(".demo-preview img");
+      if (!img) return;
+      const load = () => {
+        if (!img.getAttribute("src")) img.src = card.dataset.demo;
+      };
+      card.addEventListener("pointerenter", load);
+      card.addEventListener("focus", load);
+    });
+  </script>
 </body>
 </html>
 
